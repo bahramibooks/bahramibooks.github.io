@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" preserveAspectRatio="none">
+ <defs>
+  <clipPath id="sheet"><path d="M0 17C130 -7 216 26 342 12S512 5 638 13S860 1 956 7S1124 21 1200 9V316C1080 338 982 302 863 317S666 322 521 314S281 329 183 324S57 310 0 317Z"/></clipPath>
+ </defs>
+ <g clip-path="url(#sheet)">
+ <rect width="1200" height="330" fill="#bde6f6"/>
+ <path fill="#ffe59c" d="M300 -1Q286 60 301 127T299 332H1200V-1Z"/>
+ <path fill="#c7ebdb" d="M600 -1V332H1200V-1Z"/>
+ <path fill="#ffd3c4" d="M899 -1C883 90 913 141 903 210Q891 293 900 332H1200V-1Z"/>
+ </g>
+</svg>

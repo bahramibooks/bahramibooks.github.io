@@ -1,30 +1,7 @@
 (() => {
   'use strict';
   const root = document.body.dataset.root;
-  const books = {
-    ben: {
-      title:'The Nice Dog Named Brie', asin:'B0HWMZVNZY', start:6,
-      pages:[
-        'We had a nice and cute dog. She was named Brie. She was a puppy.',
-        'Ben draws Brie with her family beneath a big red heart beside a yellow house.',
-        'We took her home and we played with her.',
-        'A ball is in the air above Brie and the children on the grass.',
-        'We washed her at our house.',
-        'Brie gets washed at home under a shower of blue water.'
-      ]
-    },
-    dina: {
-      title:'Silly Bear', asin:'B0HWQDPTLW', start:4,
-      pages:[
-        'A little reader peeks over a red book. “Tell me a story about a bear.”',
-        'There once was a bear named Silly Bear. A brown bear smiles.',
-        'Why was he named Silly Bear?',
-        'He was very Silly. Silly Bear waves his arms and laughs. Ha ha ha!',
-        'What was he like at school?',
-        'But when he was learning in class… Silly Bear sits at a desk with two classmates.'
-      ]
-    }
-  };
+  const books = window.bookSamples;
   // Keep the local files directly openable, and the hosted URLs short.
   if (location.protocol.startsWith('http')){
     document.querySelectorAll('a[href$="index.html"]').forEach(a => a.href=a.href.slice(0,-10));
@@ -37,15 +14,14 @@
   const next = dialog.querySelector('.next');
   const back = dialog.querySelector('.back');
   const shop = dialog.querySelector('.amazon');
-  let kid, page=0, startX=null;
+  let bookId, page=0, startX=null;
   const step = () => media.matches ? 1 : 2;
   function render(){
-    const {pages,start}=books[kid];
+    const {pages}=books[bookId];
     page = Math.floor(page / step()) * step();
-    const images=pages.slice(page,page+step()).map((text,i)=>{
+    const images=pages.slice(page,page+step()).map(([file,text])=>{
       const node = new Image(889,1150);
-      const n=String(start+page+i).padStart(2,'0');
-      node.src = root + 'assets/pages/' + kid + '-' + n + '.jpg';
+      node.src = root + file;
       node.alt = text;
       return node;
     });
@@ -57,15 +33,16 @@
   }
   function turn(dir){
     const dest=page+dir*step();
-    if (dest<0 || dest>=books[kid].pages.length) return;
+    if (dest<0 || dest>=books[bookId].pages.length) return;
     page=dest;
     render();
   }
   document.querySelectorAll('[data-read]').forEach(b => b.addEventListener('click',()=>{
-    kid=b.dataset.read;
-    page=0;
-    title.textContent=books[kid].title;
-    shop.href='https://www.amazon.com/dp/'+books[kid].asin;
+    bookId=b.dataset.read;
+    page=Number(b.dataset.index || 0);
+    title.textContent=books[bookId].title;
+    shop.href='https://www.amazon.com/dp/'+books[bookId].asin;
+    shop.setAttribute('aria-label','View '+books[bookId].title+' on Amazon (opens in a new tab)');
     render();
     dialog.showModal();
   }));
@@ -73,7 +50,7 @@
   dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog) dialog.close()});
   next.addEventListener('click',()=>{
-    if (page+step()>=books[kid].pages.length) {page=0;render();}
+    if (page+step()>=books[bookId].pages.length) {page=0;render();}
     else turn(1);
   });
   back.addEventListener('click',()=>turn(-1));
